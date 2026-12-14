@@ -1,32 +1,34 @@
-# Inspect Flow
+Для запуска необходимо установить Git и Docker Desktop:
+https://www.docker.com/products/docker-desktop/
 
-## Структура проекта
+После установки и запуска Docker Desktop необходимо выполнить в терминале следующие команды:
 
-```text
-inspect-flow/
-├── backend/
-│   ├── gradle/
-│   ├── gradlew
-│   ├── gradlew.bat
-│   ├── build.gradle
-│   ├── settings.gradle
-│   └── src/
-├── frontend/
-├── .gitignore
-└── README.md
-```
+1. Скачать проект:
 
-`backend/` — серверная часть на Java и Spring Boot.
+git clone https://github.com/Ivanburtsev27/inspect-flow.git
 
-`frontend/` — каталог для клиентской части.
+2. Перейти в папку проекта:
 
-## Запуск backend
+cd inspect-flow
 
-Требуется JDK 21.
+3. Создать файл конфигурации:
 
-```sh
-cd backend
-./gradlew bootRun
-```
+cp .env.example .env
 
-В Windows используйте `gradlew.bat bootRun` из каталога `backend`.
+Если используется Windows PowerShell:
+
+Copy-Item .env.example .env
+
+4. Собрать и запустить приложение:
+
+docker compose up --build -d
+
+При первом запуске будут скачиваться необходимые зависимости и Docker-образы, поэтому сборка может занять некоторое время.
+
+5. Открыть приложение в браузере:
+
+http://localhost:3000
+
+Для остановки приложения:
+
+docker compose down
